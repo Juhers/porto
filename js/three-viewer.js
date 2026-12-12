@@ -29,7 +29,7 @@ function loadModel(path) {
 
 function initViewer(container, modelPath, autoRotate = true, interactive = false) {
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xf4f6f8);
+    scene.background = new THREE.Color(0x15161a);
 
     const camera = new THREE.PerspectiveCamera(
         60,
