@@ -30,8 +30,12 @@ function loadModel(path) {
 function initViewer(container, modelPath, autoRotate = true, interactive = false) {
     const scene = new THREE.Scene();
 <<<<<<< HEAD
+<<<<<<< HEAD
     container.v3dScene = scene;
     scene.background = new THREE.Color(0xf4f6f8);
+=======
+    scene.background = new THREE.Color(0x15161a);
+>>>>>>> 0279b6bdb289a501407a9a9dbd59247139793eca
 =======
     scene.background = new THREE.Color(0x15161a);
 >>>>>>> 0279b6bdb289a501407a9a9dbd59247139793eca
