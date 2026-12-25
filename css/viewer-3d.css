@@ -1,0 +1,56 @@
+/* Slide 3D terkunci: canvas tidak menerima input, halaman tetap bisa di-scroll */
+.pf-slide .viewer-3d canvas { pointer-events: none; }
+.pf-slider .pf-slide--3d { touch-action: pan-y; }
+
+.pf-slide .v3d-open,
+.v3d button {
+    min-height: 40px;
+    min-width: 44px;
+    margin: 0;
+    padding: 8px 14px;
+    font: 600 0.8rem/1 'Montserrat', sans-serif;
+    color: #f4f4f5;
+    background: #15161a;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 8px;
+    box-shadow: none;
+    transform: none;
+    cursor: pointer;
+}
+.pf-slide .v3d-open { position: absolute; left: 10px; bottom: 10px; z-index: 2; }
+.v3d button[aria-pressed="true"] { background: #f4f4f5; color: #15161a; }
+.pf-slide .v3d-open:focus-visible,
+.v3d button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.v3d {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #0a0a0c;
+    color: #f4f4f5;
+}
+.v3d[open] { display: flex; flex-direction: column; }
+.v3d__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; }
+.v3d__bar h3 { margin: 0; font-size: 0.95rem; min-width: 0; }
+.v3d__stage { position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: none; cursor: grab; }
+.v3d__stage:active { cursor: grabbing; }
+.v3d__stage canvas { display: block; }
+.v3d__stage .loading-spinner { position: absolute; top: calc(50% - 20px); left: calc(50% - 20px); }
+.v3d__tools {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 20px;
+    padding: 12px 10px calc(12px + env(safe-area-inset-bottom, 0px));
+}
+.v3d__tools div { display: flex; gap: 6px; }
+
+.pf-slide .v3d-open,
+.v3d button { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; }
+.v3d-open svg,
+.v3d button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

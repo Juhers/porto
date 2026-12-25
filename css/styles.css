@@ -435,26 +435,6 @@ section h2::after {
     flex: 1;
 }
 
-.project-content::after {
-    content: "Click for details →";
-    display: block;
-    margin-top: auto;
-    padding-top: 16px;
-    padding: 7px 14px;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
-    color: var(--accent-color);
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 4px;
-    text-align: center;
-    opacity: 0.7;
-    transition: opacity 0.25s ease, background 0.25s ease;
-    pointer-events: none;
-    transform: translateY(10px); /* turun 10px */
-}
 
 /* ── Modal ── */
 .modal {

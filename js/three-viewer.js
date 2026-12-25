@@ -29,7 +29,12 @@ function loadModel(path) {
 
 function initViewer(container, modelPath, autoRotate = true, interactive = false) {
     const scene = new THREE.Scene();
+<<<<<<< HEAD
+    container.v3dScene = scene;
     scene.background = new THREE.Color(0xf4f6f8);
+=======
+    scene.background = new THREE.Color(0x15161a);
+>>>>>>> 0279b6bdb289a501407a9a9dbd59247139793eca
 
     const camera = new THREE.PerspectiveCamera(
         60,
@@ -91,7 +96,7 @@ function initViewer(container, modelPath, autoRotate = true, interactive = false
         lastTime = t;
 
         // Kartu di halaman utama tidak perlu render saat modal/lightbox menutupi layar
-        if (!interactive && document.body.style.overflow === 'hidden') return;
+        if (!container.closest('.v3d') && document.body.style.overflow === 'hidden') return;
 
         if (autoRotate) pivot.rotation.y += 0.005 * Math.min(dt / 16.7, 3);
         controls.update();

@@ -33,9 +33,9 @@ const projects = [
         ]
     },
     {
-        title: "Robot Virtual Path Follower: Fuzzy-PID Hybrid Control",
+        title: "Robot Virtual Path Follower",
         description: "A control system for a differential-drive robot that follows a path drawn freehand with a mouse over a live camera feed. An overhead camera tracks the robot's position and heading in real time using ArUco markers. Steering combines Pure Pursuit with a Fuzzy-PID controller, whose gains are scheduled by Sugeno fuzzy logic, and adaptive speed control slows the robot before and during turns. Motor commands are sent to an ESP32 over WebSocket, with auto-reconnect and a fail-safe that stops the robot if the marker is lost.",
-        tools: "Solidworks, Arduino IDE, Python, OpenCV, ESP32, WebSocket",
+        tools: "Solidworks, Arduino IDE, Python",
         modelPath: "assets/models/robot.glb",
         details: "I designed the mechanical model, built the electrical system and schematics, wrote the ESP32 firmware, and developed the Python control software, including ArUco localization, path planning, Pure Pursuit, and the Fuzzy-PID controller.",
         images: [
@@ -235,11 +235,23 @@ document.addEventListener("DOMContentLoaded", () => {
             <img src="${exp.image}" alt="${exp.title}" class="experience-image" loading="lazy" decoding="async">
             <div class="experience-content">
                 <h3>${exp.title}</h3>
-                <p>${exp.description}</p>
+                <p class="caption-lead">${exp.description}</p>
+                <button type="button" class="caption-more" aria-expanded="false">... More</button>
             </div>
         `;
 
         experienceContainer.appendChild(card);
+    });
+
+    // More / Less (tombol hanya tampil di HP)
+    experienceContainer.addEventListener('click', e => {
+        const btn = e.target.closest('.caption-more');
+        if (!btn) return;
+        const card = btn.closest('.experience-card');
+        const open = card.classList.toggle('is-expanded');
+        btn.setAttribute('aria-expanded', String(open));
+        btn.textContent = open ? 'Less' : '... More';
+        if (!open && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: 'start' });
     });
 
     // ================= LIGHTBOX =================
@@ -275,42 +287,61 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // (Lazy-load & dispose viewer 3D kini ditangani di js/three-viewer.js)
 
-// Render Projects Dynamically
+// Render Projects: media + detail langsung di halaman utama (tanpa modal)
 const projectsContainer = document.getElementById('projects-container');
+
+// Slider dipasang saat project mendekati layar; model 3D dimatikan saat keluar layar
+const sliders = new Map();
+const mediaObserver = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+        let slider = sliders.get(target);
+        if (isIntersecting) {
+            if (!slider) {
+                const project = projects[target.closest('.project').dataset.index];
+                slider = Portfolio.mountProjectSlider(target, project);
+                sliders.set(target, slider);
+            } else {
+                slider.setActive(true);
+            }
+        } else if (slider) {
+            slider.setActive(false);
+        }
+    });
+}, { threshold: 0.15 });
+
 projects.forEach((project, index) => {
-    let viewerHTML = '';
-    const projectDiv = document.createElement('div');
+    const projectDiv = document.createElement('article');
     projectDiv.className = 'project';
     projectDiv.setAttribute('data-index', index);
 
-    // DEFAULT: 3D jika ADA modelPath
-    if (project.modelPath && is3DModel(project.modelPath)) {
-        viewerHTML = `
-            <div class="viewer" data-model="${project.modelPath}"></div>
-        `;
-    }
-    // FALLBACK: image jika TIDAK ADA modelPath
-    else if (Array.isArray(project.images) && project.images.length > 0) {
-        viewerHTML = `
-            <img 
-              src="${project.images[0]}" 
-              class="project-image"
-              alt="${project.title}"
-              loading="lazy"
-            >
-        `;
-    }
-
     projectDiv.innerHTML = `
-        <div class="project-viewer">
-            ${viewerHTML}
-        </div>
+        <div class="project-media"></div>
         <div class="project-content">
             <h3>${project.title}</h3>
+            <div class="caption" id="caption-${index}">
+                <p class="caption-lead">${project.description}</p>
+                <h4>What I Did</h4>
+                <p>${project.details}</p>
+                <ul class="tools" aria-label="Tools">${project.tools.split(',').map(t => `<li>${t.trim()}</li>`).join('')}</ul>
+            </div>
+            <button type="button" class="caption-more" aria-expanded="false" aria-controls="caption-${index}">... More</button>
         </div>
     `;
 
     projectsContainer.appendChild(projectDiv);
+    mediaObserver.observe(projectDiv.querySelector('.project-media'));
+});
+
+// Caption ala Instagram (tombolnya hanya tampil di HP, lihat modal-slider.css)
+projectsContainer.addEventListener('click', e => {
+    const btn = e.target.closest('.caption-more');
+    if (!btn) return;
+    const card = btn.closest('.project');
+    const open = card.classList.toggle('is-expanded');
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? 'Less' : '... More';
+    // saat ditutup, jangan biarkan pembaca terlempar jauh ke bawah
+    if (!open && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: 'start' });
 });
 
 // Scroll Animations with Intersection Observer
@@ -344,94 +375,31 @@ toggle.addEventListener('click', () => {
     links.classList.toggle('show');
 });
 
-// Modal for Project Details
-const modal = document.getElementById('project-modal');
-const modalViewer = document.getElementById('modal-3d-viewer');
-const modalBody = document.getElementById('modal-body');
-const closeModal = document.querySelector('.close-modal');
-let modalControls; // simpan controls modal secara global
-
-function closeProjectModal() {
-    modal.style.display = 'none';
-    document.body.style.overflow = 'auto';
-    // hentikan render loop & buang WebGL context viewer modal
-    if (modalControls) { modalControls.dispose(); modalControls = null; }
-    modalViewer.innerHTML = '';
-}
-
-
-const modalLeft = document.querySelector('.modal-left');
-projectsContainer.addEventListener('click', (e) => {
-    const projectDiv = e.target.closest('.project');
-    if (projectDiv) {
-        const index = projectDiv.getAttribute('data-index');
-        const project = projects[index];
-        
-        // Isi deskripsi modal
-        modalBody.innerHTML = `
-            <h3>${project.title}</h3>
-            <p>${project.description}</p>
-            <h2><strong>What I Did</strong></h2>
-            <p>${project.details}</p>
-            <p class="tools">Tools: ${project.tools}</p>
-            ${project.images ? `
-            <div class="modal-gallery">
-                ${project.images.map(img => `<img src="${img}" loading="lazy" alt="${project.title}">`).join('')}
-            </div>` : ''}
-        `;
-
-        // Hapus viewer lama & init viewer baru
-        if (modalControls) { modalControls.dispose(); modalControls = null; }
-        modalViewer.innerHTML = '';
-
-        if (project.modelPath && is3DModel(project.modelPath)) {
-            modalLeft.style.display = 'flex';
-            const viewer3D = document.createElement('div');
-            viewer3D.className = 'viewer-3d';
-            modalViewer.appendChild(viewer3D);
-
-            modalControls = initViewer(viewer3D, project.modelPath, false, true);
-            if (modalControls) modalControls.enableZoom = true;
-
-        } else if (Array.isArray(project.images)) {
-            modalLeft.style.display = 'none';
-            project.images.forEach(img => {
-                if (!isImage(img)) return;
-
-                modalViewer.innerHTML += `
-                <img src="${img}" class="modal-image" loading="lazy" decoding="async">
-                `;
-            });
-        }
-
-        // Tampilkan modal
-        modal.style.display = 'block';
-        document.body.style.overflow = 'hidden';
-        document.querySelector('.modal-right').scrollTop = 0;
-    }
-});
-
-closeModal.addEventListener('click', closeProjectModal);
-
-window.addEventListener('click', (e) => {
-    if (e.target === modal) closeProjectModal();
-});
-
 // ================= IMAGE LIGHTBOX =================
 const lightbox = document.getElementById('image-lightbox');
 const lightboxImg = document.getElementById('lightbox-img');
-const closeLightbox = document.querySelector('.lightbox-close');
+const closeLightbox = lightbox.querySelector('.lightbox-close');
 
 let currentImages = [];
 let currentIndex = 0;
 let startX = 0;
 
-document.addEventListener('click', e => {
-    const img = e.target.closest('.modal-gallery img');
-    if (!img) return;
+// posisi awal klik, untuk membedakan klik dengan drag mouse
+let pressX = 0;
+let pressY = 0;
+document.addEventListener('pointerdown', e => {
+    pressX = e.clientX;
+    pressY = e.clientY;
+});
 
-    currentImages = [...document.querySelectorAll('.modal-gallery img')].map(i => i.src);
-    currentIndex = currentImages.indexOf(img.src);
+document.addEventListener('click', e => {
+    const img = e.target.closest('.pf-slide img');
+    if (!img || Math.hypot(e.clientX - pressX, e.clientY - pressY) > 8) return;
+
+    // daftar dari data, karena gambar slide yang jauh belum dimuat
+    const card = img.closest('.project');
+    currentImages = projects[card.dataset.index].images.filter(isImage);
+    currentIndex = [...card.querySelectorAll('.pf-slide img')].indexOf(img);
 
     lightboxImg.src = img.src;
     lightbox.classList.add('show');
@@ -445,6 +413,15 @@ function closeLightboxFn() {
     lightbox.classList.remove('show');
     document.body.style.overflow = 'auto';
 }
+
+// ================= KEYBOARD (DESKTOP) =================
+// Fase capture: jalan sebelum listener slider, jadi preventDefault()
+// membuat slider di belakang lightbox tidak ikut bergeser.
+document.addEventListener('keydown', e => {
+    if (!lightbox.classList.contains('show')) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prevImg(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); nextImg(); }
+}, true);
 
 // ================= SWIPE (MOBILE) =================
 lightbox.addEventListener('touchstart', e => {
