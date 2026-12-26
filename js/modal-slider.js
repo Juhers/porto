@@ -4,6 +4,13 @@ window.Portfolio = window.Portfolio || {};
   'use strict';
 
   var IMAGE_RE = /\.(png|jpe?g|webp)$/i;
+  var VIDEO_RE = /\.(mp4|webm)$/i;
+
+  // Ikon kontrol video (SVG, mengikuti currentColor)
+  var ICON = {
+    play:   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+    pause:  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
+  };
   var SWIPE_MIN = 40; // px
 
   function el(tag, className) {
@@ -25,7 +32,9 @@ window.Portfolio = window.Portfolio || {};
     var index = 0;
     var destroyed = false;
     var viewers = [];   // hasil mount3D, per indeks slide
-    var images = [];    // { img, src }, per indeks slide
+    var media = [];     // { el, src, userPaused, ctrl }, per indeks slide (img atau video)
+    var muted = true;   // status mute bersama untuk semua video di slider ini
+    var inView = true;  // slider sedang di layar (lihat setActive)
     var dots = [];
     var cleanups = [];
     var start = null;   // awal gesture swipe
@@ -44,12 +53,32 @@ window.Portfolio = window.Portfolio || {};
       var node = el('div', 'pf-slide');
       if (slide.type === '3d') {
         node.classList.add('pf-slide--3d');
+      } else if (slide.type === 'video') {
+        var video = el('video', 'pf-slide__video');
+        video.muted = true;               // wajib agar autoplay diizinkan browser
+        video.loop = true;
+        video.playsInline = true;
+        video.setAttribute('playsinline', '');
+        video.preload = 'metadata';       // src diisi saat slide mendekati aktif
+        video.setAttribute('aria-label', slide.alt || '');
+        node.appendChild(video);
+
+        var ctrl = el('div', 'pf-video-ctrl');
+        var playBtn = button('pf-video-ctrl__btn', 'Putar video');
+        ctrl.append(playBtn);
+        node.appendChild(ctrl);
+
+        media[i] = { el: video, src: slide.src, userPaused: false, ctrl: { play: playBtn } };
+        listen(playBtn, 'click', function () { togglePlay(i); });
+        // ikon ikut status asli video (termasuk saat browser menolak autoplay)
+        listen(video, 'play', updateVideoControls);
+        listen(video, 'pause', updateVideoControls);
       } else {
         var img = el('img');
         img.alt = slide.alt || '';
         img.draggable = false;
         node.appendChild(img);  // src diisi saat slide mendekati aktif
-        images[i] = { img: img, src: slide.src };
+        media[i] = { el: img, src: slide.src };
       }
       track.appendChild(node);
       return node;
@@ -117,10 +146,41 @@ window.Portfolio = window.Portfolio || {};
 
     function loadNearby() {
       for (var i = index - 1; i <= index + 1; i++) {
-        if (images[i] && !images[i].img.getAttribute('src')) {
-          images[i].img.src = images[i].src;
+        if (media[i] && !media[i].el.getAttribute('src')) {
+          media[i].el.src = media[i].src;
         }
       }
+    }
+
+    // Video hanya diputar saat slide-nya aktif, slider di layar, dan tidak dijeda pengguna
+    function syncVideos() {
+      media.forEach(function (m, i) {
+        if (!m || slides[i].type !== 'video') return;
+        m.el.muted = muted;
+        if (inView && i === index && !m.userPaused) {
+          var p = m.el.play();
+          if (p && p.catch) p.catch(function () {});  // autoplay bisa ditolak browser
+        } else {
+          m.el.pause();
+        }
+      });
+      updateVideoControls();
+    }
+
+    function togglePlay(i) {
+      var m = media[i];
+      if (!m) return;
+      m.userPaused = !m.userPaused;  // jeda/lanjut oleh pengguna dipertahankan saat pindah slide
+      syncVideos();
+    }
+
+    function updateVideoControls() {
+      media.forEach(function (m) {
+        if (!m || !m.ctrl) return;
+        var playing = !m.el.paused;
+        m.ctrl.play.innerHTML = playing ? ICON.pause : ICON.play;
+        m.ctrl.play.setAttribute('aria-label', playing ? 'Jeda video' : 'Putar video');
+      });
     }
 
     function activate3D() {
@@ -155,6 +215,7 @@ window.Portfolio = window.Portfolio || {};
         });
       }
       loadNearby();
+      syncVideos();
     }
 
     function goTo(target) {
@@ -171,8 +232,10 @@ window.Portfolio = window.Portfolio || {};
     // false = model 3D dihentikan (slider di luar layar), posisi slide tetap
     function setActive(active) {
       if (destroyed || !total) return;
+      inView = active;
       if (active) activate3D();
       else if (viewers[index]) viewers[index].setActive(false);
+      syncVideos();
     }
 
     function destroy() {
@@ -182,6 +245,13 @@ window.Portfolio = window.Portfolio || {};
       cleanups = [];
       viewers.forEach(function (viewer) { if (viewer) viewer.destroy(); });
       viewers = [];
+      media.forEach(function (m) {
+        if (!m || m.el.tagName !== 'VIDEO') return;
+        m.el.pause();
+        m.el.removeAttribute('src');  // lepas buffer video
+        m.el.load();
+      });
+      media = [];
       root.remove();
     }
 
@@ -198,9 +268,13 @@ window.Portfolio = window.Portfolio || {};
     if (Portfolio.has3D && Portfolio.has3D(project)) slides.push({ type: '3d' });
 
     (project.images || [])
-      .filter(function (src) { return IMAGE_RE.test(src); })
+      .filter(function (src) { return IMAGE_RE.test(src) || VIDEO_RE.test(src); })
       .forEach(function (src, i) {
-        slides.push({ type: 'image', src: src, alt: project.title + ', gambar ' + (i + 1) });
+        if (VIDEO_RE.test(src)) {
+          slides.push({ type: 'video', src: src, alt: project.title + ', video ' + (i + 1) });
+        } else {
+          slides.push({ type: 'image', src: src, alt: project.title + ', gambar ' + (i + 1) });
+        }
       });
 
     var slider = Portfolio.createSlider(container, slides, project);

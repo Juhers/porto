@@ -7,6 +7,7 @@ const projects = [
         modelPath: "assets/models/Smart Chicken Feeder.glb",
         details: "I designed the mechanical model, 2D technical drawings for the project, creating the electrical schematics and system, and programming the control system for the automated chicken feeder.",
         images: [
+            "assets/videos/pakan.mp4",
             "assets/images/pakanayam (1).png",
             "assets/images/pakanayam (2).jpeg",
             "assets/images/pakanayam (1).jpeg",
@@ -23,6 +24,7 @@ const projects = [
         modelPath: "assets/models/Self Clean Water Filtration.glb",
         details: "I designed the mechanical model, creating the electrical schematics and system, and programming the control system for the Self Cleaning Water Filtration System.",
         images: [
+            "assets/videos/filterotomatis.mp4",
             "assets/images/filterair (1).png",
             "assets/images/filterair (2).jpeg",
             "assets/images/filterair (1).jpeg",
@@ -39,10 +41,33 @@ const projects = [
         modelPath: "assets/models/robot.glb",
         details: "I designed the mechanical model, built the electrical system and schematics, wrote the ESP32 firmware, and developed the Python control software, including ArUco localization, path planning, Pure Pursuit, and the Fuzzy-PID controller.",
         images: [
+            "assets/videos/virtualpath.mp4",
             "assets/images/Slambengok (1).png",
             "assets/images/Slambengok (2).png",
             "assets/images/Slambengok (3).png",
             "assets/images/Slambengok (4).png"
+        ]
+    },
+    {
+        title: "Corn Sheller Machine + Solar Tracker",
+        description: "This corn sheller machine is integrated with a solar tracker system to utilize renewable energy for agricultural processing. The solar panels automatically adjust their angle to capture maximum sunlight, which is then stored in a battery to power the electric motor that drives the shelling mechanism.",
+        tools: "SolidWorks",
+        modelPath: "assets/models/Pemipil_Solar_Tracer.glb",
+        details: "I designed the 3D CAD mechanical model of the corn sheller machine and the solar tracker system, along with creating the 2D technical working drawings for manufacturing.",
+        images: [
+            "assets/images/Gambar Kerja Mesin_page-0001.jpg",
+            "assets/images/Gambar Kerja Mesin_page-0002.jpg",
+            "assets/images/Gambar Kerja Mesin_page-0003.jpg",
+            "assets/images/Gambar Kerja Mesin_page-0004.jpg",
+            "assets/images/Gambar Kerja Mesin_page-0005.jpg",
+            "assets/images/Gambar Kerja Mesin_page-0006.jpg",
+            "assets/images/Gambar Kerja Mesin_page-0007.jpg",
+            "assets/images/Gambar Kerja Mesin_page-0008.jpg",
+            "assets/images/Gambar Kerja Mesin_page-0009.jpg",
+            "assets/images/Gambar Kerja Mesin_page-0010.jpg",
+            "assets/images/Gambar Kerja Mesin_page-0011.jpg",
+            "assets/images/Gambar Kerja Mesin_page-0012.jpg",
+            "assets/images/Gambar Kerja Mesin_page-0013.jpg"
         ]
     },
     {
@@ -123,6 +148,7 @@ const projects = [
                  "I also built a Web Bluetooth uploader page for sending photos and GIFs to the device and changing 47 runtime settings, such as colors, fonts, brightness and slideshow behavior, without recompiling. " +
                  "To save battery, the device enters deep sleep when idle and wakes on a validated vibration, and a stats tab tracks usage.",
         images: [
+            "assets/videos/ganci.mp4",
             "assets/images/Ganci (1).png",
             "assets/images/Ganci (1).jpeg",
             "assets/images/Ganci (2).jpeg",
@@ -151,6 +177,7 @@ const projects = [
         details: "Designed the system architecture, created the schematic, and developed the control program.",
         images: [
             "assets/images/statusboard (1).jpeg",
+            "assets/videos/kajurfinder.mp4",
             "assets/images/statusboard (2).jpeg",
             "assets/images/statusboard (3).jpeg",
             "assets/images/statusboard (4).jpeg",

@@ -1,7 +1,7 @@
-// Cubit dua jari untuk zoom gambar (ala Instagram: kembali normal saat jari dilepas)
+// Cubit dua jari untuk zoom gambar dan video slide (ala Instagram: kembali normal saat jari dilepas)
 (function () {
     'use strict';
-    const SELECTOR = '.pf-slide img, #lightbox-img, #experience-lightbox-img';
+    const SELECTOR = '.pf-slide img, .pf-slide video, #lightbox-img, #experience-lightbox-img';
     let img = null, startDist = 0, startX = 0, startY = 0;
     let pinched = false; // tetap true sampai semua jari diangkat
 
