@@ -55,6 +55,7 @@ const projects = [
         modelPath: "assets/models/Pemipil_Solar_Tracer.glb",
         details: "I designed the 3D CAD mechanical model of the corn sheller machine and the solar tracker system, along with creating the 2D technical working drawings for manufacturing.",
         images: [
+            "assets/videos/mesinpemipil.mp4",
             "assets/images/Gambar Kerja Mesin_page-0001.jpg",
             "assets/images/Gambar Kerja Mesin_page-0002.jpg",
             "assets/images/Gambar Kerja Mesin_page-0003.jpg",
