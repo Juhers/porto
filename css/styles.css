@@ -182,8 +182,6 @@ section h2::after {
     mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
 }
 
-/* spotlight putih di belakang foto dihapus */
-
 .hero::after {
     content: "";
     position: absolute;
@@ -218,7 +216,7 @@ section h2::after {
     pointer-events: none;
     background:
         linear-gradient(to bottom, transparent 75%, var(--bg-color) 100%),
-        linear-gradient(to right, var(--bg-color) 0%, transparent 15%); /* sisi kanan dihapus: dulu memunculkan garis tengah di batas kolom */
+        linear-gradient(to right, var(--bg-color) 0%, transparent 15%);
 }
 
 /* thin ring behind the figure */
@@ -258,61 +256,226 @@ section h2::after {
     justify-content: center;
 }
 
-/* ── About / Skills ── */
-.strengths-weaknesses-section {
-    flex: 2;
+/* ── About / Skills — Spec Sheet ── */
+.spec {
+    position: relative;
+    width: 100%;
+    max-width: 580px;
     text-align: left;
-    max-width: 600px;
+    padding: 28px 32px 30px;
+    border: 1px dashed rgba(255, 255, 255, 0.18);
+    background: rgba(10, 10, 12, 0.55);
+    backdrop-filter: blur(8px);
 }
 
-.strengths-weaknesses-section h2 {
-    font-size: clamp(2.2rem, 4vw, 3.4rem);
+/* tanda sudut ala gambar teknik */
+.spec::before,
+.spec::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: #ffffff;
+    border-style: solid;
+    pointer-events: none;
+}
+.spec::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.spec::after  { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+/* ── Meta atas ──
+   Dibuat kebal terhadap aturan global section/header
+   (min-height 100vh, padding 120px, flex-direction column, opacity 0). */
+.spec-meta {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 0;
+    height: auto;
+    padding: 0 0 12px;
+    margin: 0 0 26px;
+    opacity: 1;
+    transform: none;
+    overflow: visible;
     text-align: left;
-    line-height: 1.1;
-    letter-spacing: -0.025em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.42);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* ── Judul ── */
+.spec-title {
+    font-size: clamp(3rem, 6vw, 4.6rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: #ffffff;
+    margin: 0 0 24px;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.18em;
+}
+.spec-title::after { display: none; }
+.spec-title span {
+    color: #ffffff;
+    font-weight: 300;
+    opacity: 0.35;
+    margin: 0 -0.04em;
+}
+
+/* ── Bio ── */
+.spec-bio {
+    font-size: 0.96rem;
+    line-height: 1.8;
+    color: rgba(244, 244, 245, 0.72);
+    max-width: 100ch;
+    margin-bottom: 34px;
+}
+
+/* ── Label bagian ── */
+.spec-section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin-bottom: 14px;
+}
+.spec-section-label i {
+    flex: 1;
+    height: 1px;
+    background: repeating-linear-gradient(to right, rgba(255,255,255,0.4) 0 4px, transparent 4px 8px);
+}
+
+/* ── Bento grid: 6 kolom, lebar kotak bervariasi ── */
+.spec-bento {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 28px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+}
+
+.spec-bento li {
+    position: relative;
+    padding: 14px 14px 16px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    transition: background 0.3s ease, border-color 0.3s ease;
+    animation: specIn 0.5s ease backwards;
+}
+.spec-bento li:nth-child(1) { animation-delay: 0.05s; }
+.spec-bento li:nth-child(2) { animation-delay: 0.10s; }
+.spec-bento li:nth-child(3) { animation-delay: 0.15s; }
+.spec-bento li:nth-child(4) { animation-delay: 0.20s; }
+.spec-bento li:nth-child(5) { animation-delay: 0.25s; }
+.spec-bento li:nth-child(6) { animation-delay: 0.30s; }
+
+@keyframes specIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ukuran kotak */
+.b-wide   { grid-column: span 4; }
+.b-narrow { grid-column: span 2; }
+.b-mid    { grid-column: span 3; }
+.b-full   { grid-column: span 6; }
+
+.spec-bento li:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* tanda sudut kecil di tiap kotak */
+.spec-bento li::before {
+    content: "";
+    position: absolute;
+    top: -1px; right: -1px;
+    width: 8px; height: 8px;
+    border-top: 1px solid #ffffff;
+    border-right: 1px solid #ffffff;
+    opacity: 0.4;
+    transition: opacity 0.3s ease, width 0.3s ease, height 0.3s ease;
+}
+.spec-bento li:hover::before {
+    opacity: 1;
+    width: 14px;
+    height: 14px;
+}
+
+.b-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.b-id {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.68rem;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 0.1em;
+    transition: color 0.3s ease;
+}
+.spec-bento li:hover .b-id { color: #ffffff; }
+
+.b-tag {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #0a0a0c;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 3px 7px;
+}
+
+.spec-bento p {
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: rgba(244, 244, 245, 0.68);
+    margin: 0;
+}
+
+/* ── Footer ── */
+.spec-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-top: 20px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.18);
+}
+
+.spec-foot .cv-download-btn { margin-top: 0; }
+
+.spec-count {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.spec-count strong {
+    font-size: 1.8rem;
     font-weight: 700;
     color: #ffffff;
-    margin-bottom: 22px;
-    padding-bottom: 0;
+    line-height: 1;
 }
-
-.strengths-weaknesses-section h2::after { display: none; }
-
-.strengths-weaknesses-section p {
-    font-size: 1rem;
-    color: rgba(244, 244, 245, 0.78);
-    line-height: 1.85;
-    max-width: 58ch;
-}
-
-.skills-wrapper h3 {
-    font-size: 1.05rem;
-    letter-spacing: 0.01em;
-    font-weight: 600;
-    color: #ffffff;
-    margin: 28px 0 14px;
-}
-
-.strengths-weaknesses-section ul {
-    list-style: none;
-    padding-left: 0;
-    margin-top: 4px;
-}
-
-.strengths-weaknesses-section ul li {
-    font-size: 0.9rem;
-    color: rgba(244, 244, 245, 0.66);
-    padding: 7px 0 7px 16px;
-    border-left: 2px solid rgba(255, 255, 255, 0.14);
-    margin-bottom: 6px;
-    line-height: 1.6;
-    transition: border-color 0.25s ease, color 0.25s ease, padding-left 0.25s ease;
-}
-
-.strengths-weaknesses-section ul li:hover {
-    border-left-color: #ffffff;
-    color: #ffffff;
-    padding-left: 20px;
+.spec-count span {
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
 }
 
 /* ── Resume button ── */
@@ -341,7 +504,7 @@ section h2::after {
     box-shadow: 0 12px 32px rgba(255, 255, 255, 0.2);
 }
 
-/* ── About section ── */
+/* ── About section (legacy) ── */
 #about p {
     max-width: 820px;
     margin: 0 auto 36px;
@@ -386,9 +549,7 @@ section h2::after {
     position: relative;
     overflow: hidden;
 }
- 
- 
- 
+
 #projects-container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
@@ -398,7 +559,7 @@ section h2::after {
     position: relative;
     z-index: 1;
 }
- 
+
 .project {
     background: rgba(14, 14, 17, 0.7);
     padding: 0;
@@ -412,13 +573,13 @@ section h2::after {
     display: flex;
     flex-direction: column;
 }
- 
+
 .project:hover {
     transform: translateY(-8px);
     box-shadow: 0 16px 48px rgba(0,0,0,0.5), 0 0 0 1px var(--accent-color);
     border-color: var(--accent-color);
 }
- 
+
 .project .viewer {
     width: 100%;
     height: 260px;
@@ -427,14 +588,13 @@ section h2::after {
     border-bottom: 1px solid var(--glass-border);
     border-radius: 10px 10px 0 0;
 }
- 
+
 .project-content {
     padding: 20px 22px 22px;
     display: flex;
     flex-direction: column;
     flex: 1;
 }
-
 
 /* ── Modal ── */
 .modal {
@@ -630,8 +790,6 @@ section h2::after {
     position: relative;
 }
 
-
-
 #contact-form {
     display: flex;
     flex-direction: column;
@@ -707,7 +865,6 @@ button:hover {
     background: transparent;
     position: relative;
 }
-
 
 .comments-chat { width: 100%; }
 
@@ -919,20 +1076,15 @@ button:hover {
     .hero-content {
         padding: 120px 48px 80px 16px;
     }
-    .skills-wrapper {
-        transform: none;
-        max-width: 100%;
-        box-sizing: border-box;
-    }
 }
- 
+
 /* ── Breakpoint 960px — tablet ── */
 @media (max-width: 960px) {
     header {
         padding-top: 0;
         min-height: unset;
     }
- 
+
     .hero {
         grid-template-columns: 1fr;
         grid-template-rows: auto auto;
@@ -942,7 +1094,7 @@ button:hover {
         padding-top: 70px;
         mask-image: none;
     }
- 
+
     .profile-section {
         position: relative;
         width: 100%;
@@ -951,9 +1103,8 @@ button:hover {
         max-height: 480px;
         z-index: 2;
         overflow: hidden;
-        /* fade lewat ::after */
     }
- 
+
     .profile-section::before {
         width: min(60%, 340px);
         bottom: 10%;
@@ -967,7 +1118,7 @@ button:hover {
         transform: translateY(60px) scale(1.5);
         filter: brightness(0.5) contrast(1.05) saturate(0.9);
     }
- 
+
     .hero-content {
         position: relative;
         z-index: 2;
@@ -975,25 +1126,10 @@ button:hover {
         display: block;
         margin-left: 0;
     }
- 
-    .strengths-weaknesses-section {
-        text-align: left;
-        max-width: 100%;
-    }
- 
-    .strengths-weaknesses-section p {
-        max-width: 100%;
-    }
- 
-    .skills-wrapper {
-        transform: none;
-        max-width: 100%;
-    }
 }
 
 /* ── Mobile 700px ── */
 @media (max-width: 700px) {
-    .strengths-weaknesses-section { flex: 2; text-align: left; max-width: 100%; }
     header {
         padding-left: 0;
         padding-right: 0;
@@ -1020,14 +1156,12 @@ button:hover {
         display: block;
     }
 
-    .profile-section::before { bottom: 14%; width: 64%; }  /* lingkaran lebih kecil di HP (orbit.js ikut membaca ukuran ini) */
+    .profile-section::before { bottom: 14%; width: 64%; }
 
     .hero::after {
         height: 38%;
         bottom: 0;
     }
-
-    .skills-wrapper { transform: none; max-width: 100%; margin-top: 20px; }
 
     .profile-section {
         position: relative;
@@ -1035,7 +1169,6 @@ button:hover {
         height: 100vh;
         min-height: 400px;
         max-height: 420px;
-        /* fade lewat ::after */
     }
 
     .profile-photo {
@@ -1179,8 +1312,6 @@ body.preload main, body.preload header, body.preload section { opacity: 0; }
     position: relative;
 }
 
-
-
 .experience-section h2 {
     text-align: center;
     margin-bottom: 56px;
@@ -1293,7 +1424,6 @@ body.preload main, body.preload header, body.preload section { opacity: 0; }
     width: fit-content;
 }
 
-
 /* ── Responsive ── */
 @media (max-width: 860px) {
     #experience-container {
@@ -1361,7 +1491,7 @@ body.preload main, body.preload header, body.preload section { opacity: 0; }
 .floating-assets {
     position: absolute;
     inset: 0;
-    z-index: 0;          /* di dalam .profile-section: di belakang foto (.profile-photo z-index 1) */
+    z-index: 0;
     pointer-events: none;
 }
 
@@ -1369,7 +1499,7 @@ body.preload main, body.preload header, body.preload section { opacity: 0; }
     position: absolute;
     top: 0; left: 0;
     aspect-ratio: 1;
-    opacity: 0;          /* ditampilkan oleh orbit.js setelah posisi dihitung */
+    opacity: 0;
     will-change: transform, opacity;
 }
 
@@ -1388,16 +1518,11 @@ body.preload main, body.preload header, body.preload section { opacity: 0; }
     .profile-section::after { background: linear-gradient(to bottom, transparent 55%, var(--bg-color) 100%); }
 }
 
-/* ── Gradien pemisah foto → teks (tablet & HP) ──
-   Satu fade berkelanjutan yang melewati batas foto/teks:
-   1) .profile-section::after  : memudar ke warna latar di dasar foto (stop dibuat landai/eased)
-   2) .profile-section mask    : jaminan, dasar foto benar-benar transparan → tidak ada tepi keras
-   3) .hero-content::before    : menyambung dari dasar foto sampai awal teks, di atas foto
-   Atur tinggi lewat variabel di bawah. */
+/* ── Gradien pemisah foto → teks (tablet & HP) ── */
 @media (max-width: 960px) {
     :root {
-        --fade-photo: 62%;      /* tinggi fade di dalam foto */
-        --fade-content: 200px;  /* tinggi fade yang menimpa foto dari .hero-content */
+        --fade-photo: 62%;
+        --fade-content: 200px;
     }
 
     .profile-section {
@@ -1439,7 +1564,7 @@ body.preload main, body.preload header, body.preload section { opacity: 0; }
             rgba(10, 10, 12, 0.86) 80%,
             rgba(10, 10, 12, 1)    100%);
         pointer-events: none;
-        z-index: -1;           /* di belakang teks, di atas foto */
+        z-index: -1;
     }
 }
 
@@ -1464,10 +1589,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 /* ═══════════════════════════════════════════════════════════
    Transisi antar section yang menyatu
-   - Warna dasar tunggal (--bg-color) dari body, semua section transparan.
-   - Setiap section hanya punya "cahaya" lembut yang nol di tepi atas & bawah,
-     jadi tidak ada garis batas / potongan saat berpindah section.
-   - Posisi cahaya digeser kiri-tengah-kanan agar ada ritme visual.
    ═══════════════════════════════════════════════════════════ */
 #portfolio,
 .experience-section,
@@ -1515,8 +1636,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 /* ═══════════════════════════════════════════════════════════
    PERFORMA HP / LAYAR SENTUH
-   backdrop-filter (blur) sangat berat untuk GPU HP, apalagi bila elemennya
-   ada di atas animasi (canvas 3D, orbit). Di HP diganti latar solid.
    ═══════════════════════════════════════════════════════════ */
 #navbar.scrolled { backdrop-filter: blur(15px); }
 
@@ -1549,10 +1668,143 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     .modal { background: rgba(0, 0, 0, 0.94); }
     .nav-links { background: rgba(10, 10, 12, 0.98); }
 
-    /* Bayangan besar & drop-shadow ikut di-repaint saat animasi */
     .float-card img { filter: none; }
     .project, .experience-card { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
 
-    /* Hover-lift tidak berguna di layar sentuh */
     .experience-card:hover { transform: none; }
+}
+
+/* ── Spec sheet: perbaikan mobile ── */
+@media (max-width: 560px) {
+    .spec { padding: 22px 18px 24px; }
+    .spec-bento { grid-template-columns: 1fr; }
+    .b-wide, .b-narrow, .b-mid, .b-full { grid-column: span 1; }
+    .spec-meta span:nth-child(2) { display: none; }
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   HERO — ringkas agar naik ke atas (mengikuti layout lama)
+   ═══════════════════════════════════════════════════════════ */
+
+/* Desktop: padding atas dikurangi, konten rata atas */
+@media (min-width: 961px) {
+    .hero-content {
+        padding: 110px 48px 40px 32px;
+        align-items: flex-start;
+    }
+}
+
+/* Panel lebih ringkas */
+.spec {
+    max-width: 540px;
+    padding: 20px 22px 20px;
+}
+
+/* Metadata atas */
+.spec-meta {
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+}
+
+/* Judul lebih kecil */
+.spec-title {
+    font-size: clamp(2.2rem, 2vw, 3.2rem);
+    line-height: 0.95;
+    margin-bottom: 14px;
+}
+
+/* Bio lebih rapat */
+.spec-bio {
+    font-size: 0.86rem;
+    line-height: 1.65;
+    margin-bottom: 20px;
+}
+
+/* Label Skills */
+.spec-section-label {
+    margin-bottom: 10px;
+}
+
+/* Bento: 3 baris saja
+   Baris 1: S-01 lebar 4 + S-02 lebar 2
+   Baris 2: S-03, S-04, S-05 masing-masing lebar 2
+   Baris 3: S-06 lebar penuh */
+.spec-bento {
+    gap: 6px;
+    margin: 0 0 16px;
+}
+.spec-bento li {
+    padding: 10px 12px 11px;
+}
+.spec-bento li:nth-child(1) { grid-column: span 4; }
+.spec-bento li:nth-child(2) { grid-column: span 2; }
+.spec-bento li:nth-child(3),
+.spec-bento li:nth-child(4),
+.spec-bento li:nth-child(5) { grid-column: span 2; }
+.spec-bento li:nth-child(6) { grid-column: span 6; }
+
+.b-top {
+    margin-bottom: 6px;
+}
+
+.spec-bento p {
+    font-size: 0.74rem;
+    line-height: 1.45;
+}
+
+/* Footer lebih rapat */
+.spec-foot {
+    padding-top: 14px;
+}
+.spec-foot .cv-download-btn {
+    padding: 10px 20px;
+    font-size: 0.8rem;
+    margin-top: 0;
+}
+.spec-count strong {
+    font-size: 1.4rem;
+}
+
+/* Mobile: kembalikan tata letak satu kolom */
+@media (max-width: 560px) {
+    .spec { padding: 18px 16px 18px; }
+    .spec-bento { grid-template-columns: 1fr; }
+    .spec-bento li:nth-child(n) { grid-column: span 1; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SPEC — lebih lebar & lebih dekat ke foto profil
+   ═══════════════════════════════════════════════════════════ */
+
+@media (min-width: 961px) {
+    .hero-content {
+        padding: 110px 40px 40px 0;
+        justify-content: flex-start;
+    }
+}
+
+.spec {
+    max-width: 680px;
+    width: 100%;
+}
+
+/* Bento: lebih lega karena panel lebih lebar */
+.spec-bento li {
+    padding: 12px 14px 13px;
+}
+.spec-bento p {
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SPEC — isi lebar tablet agar tidak ada ruang kosong di kanan
+   ═══════════════════════════════════════════════════════════ */
+
+@media (max-width: 1024px) {
+    .spec {
+        max-width: 100%;
+        width: 100%;
+    }
 }

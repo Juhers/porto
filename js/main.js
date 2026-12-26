@@ -189,22 +189,27 @@ const projects = [
 
 const experiences = [
     {
-        title: "National CAD-CAM Competition 2026",
+        title: "Field Internship - PT. Pelindo Terminal Petikemas Regional - 2026",
+        description: "Completed a field internship at PT. Pelindo Terminal Petikemas Regional from February to June 2026 on a hybrid basis. Contributed to the development of an automated container ID inspection system using YOLOv8 and OCR for the Makassar New Port autogate. The system streamlines export and import data logging by automatically identifying container and truck IDs. My primary responsibility was annotating image datasets for container and truck ID detection to support YOLOv8 model training.",
+        image: "assets/images/pkl.jpeg"
+    },
+    {
+        title: "National CAD-CAM Competition - 2026",
         description: "Achieved 3rd place (Competent level) in the 3D Modelling category at the National CAD-CAM Competition 2026 held in Bandung, representing Politeknik Negeri Ujung Pandang. Demonstrated solid 3D modeling skills, design accuracy, and effective time management in a competitive national environment.",
         image: "assets/images/Lomba26.jpeg"
     },
     {
-        title: "Sulsel Student CAD Competition Committee 2026",
+        title: "Sulsel Student CAD Competition Committee - 2026",
         description: "Served as a committee member in the Equipment Division for the Sulsel Student CAD Competition. Responsible for preparing and managing competition equipment and facilities. Also acted as a training assistant during pre-competition sessions, guiding participants through basic drawing functions and fundamental 3D modeling techniques using SolidWorks to ensure readiness for the competition.",
         image: "assets/images/Lomba CAD.jpeg"
     },
     {
-        title: "National CAD-CAM Competition 2025",
+        title: "National CAD-CAM Competition - 2025",
         description: "Participated in the National CAD-CAM Competition 2025 under the 3D Modelling category, competing against 63 participants nationwide. Achieved 28th place out of 63 participants in the preliminary round, demonstrating solid 3D modeling skills, design accuracy, and effective time management in a competitive environment.",
         image: "assets/images/lomba.png"
     },
     {
-        title: "PLC-SCADA Competition Committee - Mechatronics Day 2024",
+        title: "PLC-SCADA Competition Committee - Mechatronics Day - 2024",
         description: "Served as a committee member for the PLC-SCADA Competition at the 8th Mechatronics Day event. Responsible for preparing competition requirements and supervising participants throughout the contest to ensure compliance with regulations, safety, and smooth execution of the event.",
         image: "assets/images/lomba PLC.jpeg"
     },
