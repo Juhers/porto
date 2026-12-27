@@ -45,7 +45,8 @@ const projects = [
             "assets/images/Slambengok (1).png",
             "assets/images/Slambengok (2).png",
             "assets/images/Slambengok (3).png",
-            "assets/images/Slambengok (4).png"
+            "assets/images/Slambengok (4).png",
+            "assets/images/Slambengok (5).png"
         ]
     },
     {
